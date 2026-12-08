@@ -1,6 +1,6 @@
 rule_id,qid_a,answer_a,qid_b,answer_b,message,review_status
-R01,Q04,vata,Q18,pitta,Cold hands and feet but heavy sweating: ask whether this is lifelong or recent,draft
-R02,Q15,kapha,Q19,vata,Deep long sleep but anxious under stress: check for recent stress (Vikriti),draft
-R03,Q09,pitta,Q14,kapha,Strong appetite but hunger comes slowly: confirm the usual pattern,draft
-R04,Q01,vata,Q10,pitta,Thin build but eats large amounts: ask about digestion and recent weight change,draft
-R05,Q17,vata,Q13,kapha,Constipation with heaviness after meals: check Agni and recent diet,draft
+R01,Q04,vata,Q18,pitta,Cold hands and feet but heavy sweating: ask whether this is lifelong or recent,approved
+R02,Q15,kapha,Q19,vata,Deep long sleep but anxious under stress: check for recent stress (Vikriti),approved
+R03,Q09,pitta,Q14,kapha,Strong appetite but hunger comes slowly: confirm the usual pattern,approved
+R04,Q01,vata,Q10,pitta,Thin build but eats large amounts: ask about digestion and recent weight change,approved
+R05,Q17,vata,Q13,kapha,Constipation with heaviness after meals: check Agni and recent diet,approved

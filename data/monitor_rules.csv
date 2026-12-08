@@ -1,5 +1,5 @@
 rule,default_value,meaning,review_status
-rise_threshold,3,Alert when today's symptom score (0-10) is this many points above the lowest score in the last 7 days,draft
-missed_doses,2,Alert when medicines were missed (some or all) on this many check-ins in a row,draft
-max_score,8,Alert when the symptom score reaches this value or more,draft
-min_sleep,5,Alert when sleep is below this many hours on 2 check-ins in a row,draft
+rise_threshold,3,Alert when today's symptom score (0-10) is this many points above the lowest score in the last 7 days,approved
+missed_doses,2,Alert when medicines were missed (some or all) on this many check-ins in a row,approved
+max_score,8,Alert when the symptom score reaches this value or more,approved
+min_sleep,5,Alert when sleep is below this many hours on 2 check-ins in a row,approved
