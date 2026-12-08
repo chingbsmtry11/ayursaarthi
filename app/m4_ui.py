@@ -39,15 +39,26 @@ def build_m4_tabs(explain_fn=None):
             ref = gr.Textbox(label="Your reference", placeholder="P-3F9A1C or DEMO-01")
             day = gr.Textbox(label="Check-in date (today, already filled in; not your date of birth)",
                              value=lambda: str(dt.date.today()))
-        score = gr.Slider(0, 10, step=1, value=5, label="How bad is your main problem today? (0 = none, 10 = worst)")
+        score = gr.Radio([str(i) for i in range(11)], value=None,
+                         label="How bad is your main problem today? (0 = none, 10 = worst)")
         with gr.Row():
-            adh = gr.Radio(av.ADHERENCE, value=av.ADHERENCE[0], label="Medicines today")
-            diet = gr.Radio(av.DIET, value=av.DIET[0], label="Diet advice today")
-        sleep = gr.Number(label="Hours of sleep last night", value=7, minimum=0, maximum=16)
+            adh = gr.Radio(av.ADHERENCE, value=None, label="Medicines today")
+            diet = gr.Radio(av.DIET, value=None, label="Diet advice today")
+        sleep = gr.Textbox(label="Hours of sleep last night", placeholder="for example 7 or 6.5")
         note = gr.Textbox(label="Anything else? (optional)", placeholder="Burning after lunch")
         out = gr.Markdown()
 
         def on_submit(r, d, s, a, di, sl, n):
+            missing = [name for name, v in (("today's score", s), ("medicines", a), ("diet", di),
+                                            ("hours of sleep", sl)) if v in (None, "")]
+            if missing:
+                return "Please answer: " + ", ".join(missing) + "."
+            try:
+                sl = float(str(sl).strip())
+            except ValueError:
+                return "Please write hours of sleep as a number, for example 7 or 6.5."
+            if not 0 <= sl <= 16:
+                return "Hours of sleep should be between 0 and 16."
             r = (r or "").strip().upper()
             if not store.get_patient(r):
                 return "Reference not found. Please check it, or fill the Prakriti Intake first."
