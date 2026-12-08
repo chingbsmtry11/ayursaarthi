@@ -1,6 +1,6 @@
 complaint_keywords,department,reason_en,verse_id,review_status
-joint pain;knee pain;back pain;stiffness;swelling of joints;arthritis;जोड़ों में दर्द;घुटने में दर्द;कमर दर्द;गठिया;jodo me dard;ghutne me dard,Kayachikitsa / Panchakarma,"Joint and musculoskeletal complaints (Sandhigata Vata, Amavata) are managed in general medicine, often with Panchakarma",,approved
-acidity;heartburn;indigestion;gas;bloating;constipation;loose motions;एसिडिटी;पेट में जलन;गैस;कब्ज;अपच;dast;दस्त;pet me jalan,Kayachikitsa,"Digestive complaints (Amlapitta, Ajirna, Vibandha, Atisara) belong to general medicine",,approved
+joint pain;knee pain;back pain;stiffness;swelling of joints;arthritis;जोड़ों में दर्द;घुटने में दर्द;कमर दर्द;गठिया;jodo me dard;ghutne me dard;neck pain;shoulder pain;cervical;body pain;muscle pain;गर्दन दर्द;गर्दन में दर्द;कंधे में दर्द;gardan dard;kamar dard,Kayachikitsa / Panchakarma,"Joint and musculoskeletal complaints (Sandhigata Vata, Amavata) are managed in general medicine, often with Panchakarma",,approved
+acidity;heartburn;indigestion;gas;bloating;constipation;loose motions;एसिडिटी;पेट में जलन;गैस;कब्ज;अपच;dast;दस्त;pet me jalan;stomach pain;stomach ache;abdominal pain;tummy pain;burning stomach;पेट दर्द;पेट में दर्द;pet dard;pet me dard,Kayachikitsa,"Digestive complaints (Amlapitta, Ajirna, Vibandha, Atisara) belong to general medicine",,approved
 fever;cold;cough;sore throat;बुखार;सर्दी;खांसी;जुकाम;gala kharab;गले में खराश;bukhar;khansi,Kayachikitsa,"Fever and respiratory complaints (Jvara, Kasa, Pratishyaya) belong to general medicine",,approved
 diabetes;high sugar;frequent urination;excess thirst;शुगर;मधुमेह;sugar,Kayachikitsa,Prameha is managed in general medicine,,approved
 high blood pressure;palpitations;high cholesterol;बीपी;ब्लड प्रेशर;धड़कन,Kayachikitsa,Cardiovascular and metabolic complaints belong to general medicine,,approved
@@ -14,7 +14,7 @@ kidney stone;urinary stone;पथरी;pathri,Shalya Tantra / Kayachikitsa,Ashm
 irregular periods;painful periods;white discharge;infertility;menopause;pregnancy care;pcod;मासिक धर्म;पीरियड;सफेद पानी;बांझपन;period,Prasuti Tantra evam Stri Roga,"Menstrual, reproductive and pregnancy care belong to Prasuti Tantra and Stri Roga",,approved
 child cough;child fever;poor appetite in child;child growth;bedwetting;बच्चे को खांसी;बच्चे को बुखार,Kaumarabhritya (Bala Roga),Children's health belongs to Kaumarabhritya,,approved
 stress;anxiety;sleeplessness;insomnia;low mood;poor memory;तनाव;चिंता;नींद नहीं;अनिद्रा;नींद नहीं आती;neend nahi aati;tension,Kayachikitsa (Manasa Roga),"Mental health complaints (Anidra, Chittodvega) belong to Manasa Roga under general medicine",,approved
-headache;migraine;सिरदर्द;माइग्रेन;sir dard,Kayachikitsa / Shalakya Tantra,Shirashoola is managed in general medicine or Shalakya,,approved
+headache;migraine;सिरदर्द;माइग्रेन;sir dard;head ache;head pain;sar dard;सर दर्द;सिर में दर्द;sir me dard,Kayachikitsa / Shalakya Tantra,Shirashoola is managed in general medicine or Shalakya,,approved
 paralysis;numbness;tremors;nerve pain;sciatica;लकवा;सुन्न;कंपन;साइटिका,Kayachikitsa / Panchakarma,"Neurological Vata disorders (Pakshaghata, Gridhrasi) are managed with Panchakarma",,approved
 diet advice;daily routine;seasonal routine;prevention;immunity;detox;दिनचर्या;ऋतुचर्या;इम्युनिटी,Swasthavritta,"Preventive care (Dinacharya, Ritucharya) belongs to Swasthavritta",,approved
 insect bite;food poisoning;allergy to food;कीड़े का काटना,Agada Tantra,Toxicology (Visha) belongs to Agada Tantra - emergencies go to hospital first,,approved

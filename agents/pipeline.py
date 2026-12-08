@@ -299,10 +299,11 @@ class AyurSaarthi:
         sym_text = " ".join(extracted["symptoms"])
         words = " " + phrase(complaint + " " + sym_text) + " "
         toks = set(tokens(complaint + " " + sym_text))
+        squashed = words.replace(" ", "")  # "head ache" matches "headache", "sar dard" matches "sardard"
         scored = []
         for d in self.departments:
             kws = [k.strip() for k in d["complaint_keywords"].split(";") if k.strip()]
-            score = sum(2 if f" {phrase(k)} " in words else
+            score = sum(2 if (f" {phrase(k)} " in words or (len(phrase(k).replace(" ", "")) >= 7 and phrase(k).replace(" ", "") in squashed)) else
                         (1 if set(tokens(k)) and set(tokens(k)) <= toks else 0) for k in kws)
             if score:
                 scored.append((score, d))
@@ -313,8 +314,9 @@ class AyurSaarthi:
         scored.sort(key=lambda x: -x[0])
         if not scored:
             return self._finish({"status": "no_match", "answer":
-                                 "I couldn't match this to a department. A general physician "
-                                 "(Kayachikitsa) is the right first step.", "extracted": extracted,
+                                 "I couldn't match this to a department in our expert map. A general "
+                                 "physician (Kayachikitsa) is the right first step. You can also try "
+                                 "describing it differently, for example where it hurts and for how long.", "extracted": extracted,
                                  "citations": []}, t0)
         top = [{"department": d["department"], "reason": d["reason_en"], "score": s}
                for s, d in scored[:2]]
