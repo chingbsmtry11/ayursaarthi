@@ -1,0 +1,25 @@
+qid,domain,question,option_vata,option_pitta,option_kapha,review_status
+Q01,Sharira,"Your body frame, most of your life",Thin and light; hard to gain weight,"Medium build, muscular",Broad and heavy; gain weight easily,draft
+Q02,Sharira,"Your skin, usually",Dry or rough; cracks in winter,"Warm and soft; rashes, acne or freckles","Smooth, thick, slightly oily, cool",draft
+Q03,Sharira,Your hair,"Dry, thin or frizzy",Fine; early greying or thinning,"Thick, dense, slightly oily",draft
+Q04,Sharira,Your hands and feet,Often cold,Usually warm,Cool but comfortable,draft
+Q05,Sharira,Your eyes,"Small, dry, eyes move a lot",Sharp; reddish or sensitive to bright light,"Large, calm, moist",draft
+Q06,Sharira,Your voice,"Weak, fast or hoarse",Sharp and clear,Deep and pleasant,draft
+Q07,Sharira,Your teeth,Uneven or sensitive,Medium; gums bleed easily,"Strong, white, even",draft
+Q08,Sharira,Your walk and movements,Quick and restless,"Purposeful, medium pace",Slow and steady,draft
+Q09,Ahara,Your appetite,Irregular; sometimes forget meals,Strong; irritable if a meal is late,Steady but low; can skip meals easily,draft
+Q10,Ahara,How much you usually eat,Varies a lot,Large amounts,Moderate; eat slowly,draft
+Q11,Ahara,Your thirst,Varies,High,Low,draft
+Q12,Ahara,Food and drink you prefer,"Warm, oily, sour or salty food",Cold drinks; sweet or bitter food,"Spicy, dry or light food",draft
+Q13,Agni,How you feel after a meal,Gas or bloating,Burning or acidity,Heavy or sleepy,draft
+Q14,Agni,When hunger comes,Unpredictable,Sharp and at regular times,Slow; comes late,draft
+Q15,Nidra,Your sleep,Light and broken; about 5-6 hours,Sound; about 6-8 hours,Deep and long; hard to wake,draft
+Q16,Nidra,Your usual dreams,"Flying, running or fear","Fire, conflict, bright colours","Water, calm or pleasant scenes",draft
+Q17,Mala,Your bowel movements,Dry or hard; tend to constipation,Soft or loose; more than once a day,"Well formed, regular, slow",draft
+Q18,Mala,Your sweating,Little,"A lot, with strong smell",Moderate,draft
+Q19,Manas,Under stress you tend to be,Anxious or worried,Irritable or angry,"Quiet, withdrawn or slow to react",draft
+Q20,Manas,Your memory,"Learn fast, forget fast",Sharp and clear,"Learn slowly, remember long",draft
+Q21,Manas,Your energy and stamina,Bursts of energy; tire quickly,Moderate; competitive,High stamina; slow to start,draft
+Q22,Manas,Your way of working,"Many ideas, change often","Focused, goal-driven","Calm, patient, methodical",draft
+Q23,Ritu,Weather that troubles you most,"Cold, dry or windy",Hot and sunny,"Cold, damp or cloudy",draft
+Q24,Ritu,When you most often fall ill,"Early winter: dryness, joint pain","Summer or autumn: acidity, rashes, heat","Spring: cold, cough, congestion",draft

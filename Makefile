@@ -1,4 +1,4 @@
-.PHONY: data model smoke test api ui deploy status logs
+.PHONY: data model smoke test api ui deploy status logs m2test
 PY=python
 DRAFT?=--include-draft
 
@@ -31,3 +31,6 @@ status:          ## are all services running?
 
 logs:            ## last lines of the web demo's log
 	journalctl -u ayursaarthi-ui -n 40 --no-pager
+
+m2test:          ## M2 Prakriti intake checks (30 synthetic intakes, no model)
+	AYUR_DB=/tmp/m2_test.db $(PY) -m scripts.m2_test
