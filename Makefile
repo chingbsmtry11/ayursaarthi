@@ -1,5 +1,5 @@
-.PHONY: data model smoke test api ui deploy status logs m2test
-PY=python
+.PHONY: data model smoke test api ui deploy status logs m2test m4test demo
+PY?=$(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3)
 DRAFT?=--include-draft
 
 data:            ## build chunks + knowledge graph from CSVs
@@ -34,3 +34,9 @@ logs:            ## last lines of the web demo's log
 
 m2test:          ## M2 Prakriti intake checks (30 synthetic intakes, no model)
 	AYUR_DB=/tmp/m2_test.db $(PY) -m scripts.m2_test
+
+m4test:          ## M4 Anuvartana checks (alerts, red flags, traceable summary)
+	AYUR_DB=/tmp/m4_test.db $(PY) -m scripts.m4_test
+
+demo:            ## load the synthetic demo patient DEMO-01 (14 check-ins)
+	$(PY) -m scripts.seed_demo

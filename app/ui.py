@@ -9,6 +9,7 @@ import gradio as gr
 
 from agents.pipeline import AyurSaarthi
 from app.m2_ui import build_m2_tabs
+from app.m4_ui import build_m4_tabs
 from safety.suraksha import DISCLAIMER
 
 E = AyurSaarthi(use_llm=os.getenv("USE_LLM", "1") == "1")
@@ -91,6 +92,7 @@ with gr.Blocks(title="AyurSaarthi") as demo:
         cout = gr.Markdown()
         gr.Button("Find department", variant="primary").click(ui_route, c, cout)
     build_m2_tabs(E.route)
+    build_m4_tabs()
     gr.Markdown(f"<small>{DISCLAIMER}<br>AyurParam © BharatGen, CC-BY-4.0. Code Apache-2.0 · "
                 "<a href='https://github.com/chingbsmtry11/ayursaarthi'>Source code</a> · "
                 "<a href='/api/docs'>API</a></small>")
