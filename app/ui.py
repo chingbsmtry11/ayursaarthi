@@ -73,7 +73,10 @@ def ui_route(text):
 
 with gr.Blocks(title="AyurSaarthi") as demo:
     gr.Markdown("# 🌿 AyurSaarthi\nSource-grounded Ayurveda assistant built on **AyurParam** (BharatGen). "
-                "Every answer cites a classical verse, or says it has none.")
+                "Every answer cites a classical verse, or says it has none.\n\n"
+                "<small>**Patient journey:** Department Finder (M1) → Prakriti Intake (M2) → Vaidya Dashboard → "
+                "Prescription Explainer (M3) → Daily Check-in and Treatment Monitor (M4) · Dravya Kosha (M5) any time. "
+                "Demo patient: `DEMO-01`.</small>")
     with gr.Tab("Dravya Kosha / Ask"):
         q = gr.Textbox(label="Ask about a herb or concept (English / हिन्दी / Hinglish)",
                        placeholder="What is the virya of Amalaki?  ·  गिलोय के गुण क्या हैं  ·  neem ke fayde")
@@ -92,7 +95,7 @@ with gr.Blocks(title="AyurSaarthi") as demo:
         cout = gr.Markdown()
         gr.Button("Find department", variant="primary").click(ui_route, c, cout)
     build_m2_tabs(E.route)
-    build_m4_tabs()
+    build_m4_tabs(ui_explain)
     gr.Markdown(f"<small>{DISCLAIMER}<br>AyurParam © BharatGen, CC-BY-4.0. Code Apache-2.0 · "
                 "<a href='https://github.com/chingbsmtry11/ayursaarthi'>Source code</a> · "
                 "<a href='/api/docs'>API</a></small>")

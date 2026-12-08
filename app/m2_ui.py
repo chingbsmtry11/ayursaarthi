@@ -33,8 +33,8 @@ def build_m2_tabs(route_fn=None):
                        if prakriti.is_draft() else ""))
         with gr.Row():
             name = gr.Textbox(label="Name (made up for the demo)", placeholder="Demo patient A")
-            age = gr.Dropdown(AGE_BANDS, label="Age band")
-            sex = gr.Dropdown(["Female", "Male", "Other / prefer not to say"], label="Sex")
+            age = gr.Dropdown(AGE_BANDS, value=None, label="Age band")
+            sex = gr.Dropdown(["Female", "Male", "Other / prefer not to say"], value=None, label="Sex")
         complaint = gr.Textbox(label="What brings you in now? (current problem)",
                                placeholder="Acidity and burning after meals for 2 months")
         dept = gr.Textbox(label="Department (filled from the Department Finder)", interactive=False)
@@ -57,7 +57,7 @@ def build_m2_tabs(route_fn=None):
             s = r.get("suggestions") or []
             return s[0]["department"] if s else ""
 
-        complaint.change(prefill, complaint, dept)
+        complaint.blur(prefill, complaint, dept)  # once when the box loses focus, not on every keystroke
 
         def on_submit(n, a, sx, comp, dp, *ans):
             answers = {q["qid"]: v for q, v in zip(questions, ans) if v}

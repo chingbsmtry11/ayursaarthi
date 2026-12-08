@@ -27,7 +27,8 @@ def _timeline(pid):
     return pd.DataFrame(rows)
 
 
-def build_m4_tabs():
+def build_m4_tabs(explain_fn=None):
+    """explain_fn(text) -> markdown: the M3 Prescription Explainer, used for 'Explain my plan'."""
     # ---------------- patient side ----------------
     with gr.Tab("Daily Check-in"):
         gr.Markdown("### How are you today?\nTakes a minute. Your Vaidya sees these entries before your next visit. "
@@ -56,6 +57,19 @@ def build_m4_tabs():
             return res["message"] + f"\n\n<small>Entry {res['checkin_id']}</small>"
 
         gr.Button("Save today's check-in", variant="primary").click(on_submit, [ref, day, score, adh, diet, sleep, note], out)
+
+        def my_plan(r):
+            p = store.get_patient((r or "").strip().upper())
+            if not p:
+                return "Reference not found."
+            if not p.get("prescription"):
+                return "Your Vaidya has not added a plan yet."
+            md = f"**Your plan, as your Vaidya wrote it:** {p['prescription']}"
+            return md + ("\n\n---\n" + explain_fn(p["prescription"]) if explain_fn else "")
+
+        plan_btn = gr.Button("Explain my plan")
+        plan_out = gr.Markdown()
+        plan_btn.click(my_plan, ref, plan_out)
 
     # ---------------- Vaidya side ----------------
     with gr.Tab("Treatment Monitor"):
