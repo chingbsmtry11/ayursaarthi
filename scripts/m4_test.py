@@ -77,6 +77,13 @@ try:
 except ValueError:
     check("score 11 rejected", True)
 
+# 7b. date check: today ok, future and old typos rejected
+import datetime as _dt  # noqa: E402
+t = _dt.date(2026, 12, 8)
+check("today accepted", av.check_date(t, t) is None)
+check("future rejected", av.check_date(_dt.date(2026, 12, 9), t) is not None)
+check("2000-12-08 typo rejected", av.check_date(_dt.date(2000, 12, 8), t) is not None)
+
 # 8. demo journey summary: traceable, no judgement words
 pid = seed()
 md = av.summary_md(pid)

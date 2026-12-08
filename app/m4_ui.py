@@ -37,7 +37,8 @@ def build_m4_tabs(explain_fn=None):
                     "<small>Demo: use the reference from the Prakriti Intake, or `DEMO-01`.</small>")
         with gr.Row():
             ref = gr.Textbox(label="Your reference", placeholder="P-3F9A1C or DEMO-01")
-            day = gr.Textbox(label="Date (YYYY-MM-DD)", value=lambda: str(dt.date.today()))
+            day = gr.Textbox(label="Check-in date (today, already filled in; not your date of birth)",
+                             value=lambda: str(dt.date.today()))
         score = gr.Slider(0, 10, step=1, value=5, label="How bad is your main problem today? (0 = none, 10 = worst)")
         with gr.Row():
             adh = gr.Radio(av.ADHERENCE, value=av.ADHERENCE[0], label="Medicines today")
@@ -51,9 +52,12 @@ def build_m4_tabs(explain_fn=None):
             if not store.get_patient(r):
                 return "Reference not found. Please check it, or fill the Prakriti Intake first."
             try:
-                dt.date.fromisoformat(d.strip())
+                when = dt.date.fromisoformat(d.strip())
             except ValueError:
                 return "Please write the date as YYYY-MM-DD."
+            err = av.check_date(when)
+            if err:
+                return err
             res = av.submit_checkin(r, d.strip(), s, a, di, sl, n)
             rf = next((x for x in res["alerts"] if x["kind"] == "red_flag"), None)
             msg = res["message"]

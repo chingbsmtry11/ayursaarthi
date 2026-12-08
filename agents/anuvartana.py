@@ -8,6 +8,7 @@ Rules from the Phase 1 proposal, enforced here:
 - The system never judges the treatment or changes the plan. No language model is used in M4.
 """
 import csv
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -80,6 +81,19 @@ def evaluate(history, rules):
         alerts.append({"kind": "red_flag", "ids": [cid(today)], "message": f"Red-flag words in note: {rf['matched']}",
                        "patient_message": rf["message"]})
     return alerts
+
+
+MAX_BACKDATE_DAYS = 30
+
+
+def check_date(when, today=None):
+    """Check-ins are for today or the last 30 days: no future dates, no typos like 2000-12-08."""
+    today = today or dt.date.today()
+    if when > today:
+        return "That date is in the future. Please use today's date."
+    if (today - when).days > MAX_BACKDATE_DAYS:
+        return f"That date is more than {MAX_BACKDATE_DAYS} days ago. Please check the year."
+    return None
 
 
 def submit_checkin(pid, day, score, adherence, diet, sleep, note):
