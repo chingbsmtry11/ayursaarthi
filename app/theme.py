@@ -1,0 +1,87 @@
+"""Look and feel: soft green, centred search, pill tabs. Light mode only, so the demo looks the same
+on every laptop and projector."""
+import gradio as gr
+
+THEME = gr.themes.Soft(
+    primary_hue=gr.themes.colors.green,
+    neutral_hue=gr.themes.colors.stone,
+    font=[gr.themes.GoogleFont("Plus Jakarta Sans"), "Segoe UI", "Arial", "sans-serif"],
+).set(
+    body_background_fill="linear-gradient(180deg, #F3F8F2 0%, #F8FAF6 45%, #FBFBF8 100%)",
+    block_border_width="0px",
+    block_shadow="none",
+    button_primary_background_fill="#1F7A4D",
+    button_primary_background_fill_hover="#18663F",
+    button_primary_text_color="#FFFFFF",
+)
+
+# Gradio follows the computer's dark mode; keep the demo light everywhere.
+FORCE_LIGHT = """() => { document.body.classList.remove('dark');
+  new MutationObserver(() => document.body.classList.remove('dark'))
+    .observe(document.body, {attributes: true, attributeFilter: ['class']}); }"""
+
+LEAF = ("<svg width='30' height='30' viewBox='0 0 24 24' fill='none' aria-hidden='true'>"
+        "<path d='M12 21c0-6 3-11 9-13-1 7-4 11-9 13z' fill='#3FA66B'/>"
+        "<path d='M12 21C12 15 9 10 3 8c1 7 4 11 9 13z' fill='#2E8B57'/>"
+        "<path d='M12 21V9' stroke='#1F5E3B' stroke-width='1.4' stroke-linecap='round'/></svg>")
+
+HEADER = f"""<div class='ay-header'>
+  <div class='ay-brand'>{LEAF}<span class='ay-name'>AyurSaarthi</span><span class='ay-badge'>by AyurParam</span></div>
+  <div class='ay-links'><a href='https://github.com/chingbsmtry11/ayursaarthi' target='_blank'>Source code</a>
+  <a href='/api/docs' target='_blank'>API</a></div>
+</div>"""
+
+HERO = """<div class='ay-hero'><h1>Where should we start?</h1>
+<p>Ask AyurSaarthi about Ayurvedic herbs, classical verses and concepts. Every answer cites a verse, or says it has none.</p></div>"""
+
+JOURNEY = """<p class='ay-journey'><b>Patient journey:</b> Department Finder (M1) → Prakriti Intake (M2) →
+Vaidya Dashboard → Prescription Explainer (M3) → Daily Check-in and Treatment Monitor (M4) · Dravya Kosha (M5) any time ·
+demo patient <code>DEMO-01</code></p>"""
+
+CSS = """
+.gradio-container { max-width: 1180px !important; margin: 0 auto !important; }
+footer { opacity: .7; }
+.ay-header { display:flex; justify-content:space-between; align-items:center; padding:14px 4px 16px;
+  border-bottom:1px solid #E3EADF; margin-bottom:8px; }
+.ay-brand { display:flex; align-items:center; gap:10px; }
+.ay-name { font-size:26px; font-weight:700; color:#173B2A; letter-spacing:-.3px; }
+.ay-badge { font-size:13px; color:#4B5F53; border:1px solid #D6E2D3; background:#F4F8F2; padding:3px 9px; border-radius:8px; }
+.ay-links a { color:#4B5F53 !important; text-decoration:none; font-size:14px; margin-left:18px; }
+.ay-links a:hover { color:#1F7A4D !important; }
+.ay-hero { text-align:center; padding:48px 12px 18px; }
+.ay-hero h1 { font-size:44px !important; font-weight:700 !important; color:#14281D !important; margin:0 0 10px !important; letter-spacing:-.6px; }
+.ay-hero p { font-size:17px; color:#4B5F53; margin:0; }
+.ay-journey { text-align:center; font-size:13px; color:#5B6B61; margin:6px 0 4px; }
+
+/* pill tabs */
+.ay-tabs > div[role=tablist], .ay-tabs .tab-wrapper, .ay-tabs .tab-container { justify-content:center !important; border:none !important; gap:6px; flex-wrap:wrap; }
+.ay-tabs button[role=tab] { border-radius:999px !important; padding:7px 16px !important; font-size:15px !important;
+  color:#3D5246 !important; border:none !important; background:transparent !important; }
+.ay-tabs button[role=tab][aria-selected=true] { background:#DCEFDF !important; color:#16502F !important; font-weight:600 !important; }
+.ay-tabs button[role=tab]::after, .ay-tabs button[role=tab][aria-selected=true]::after { display:none !important; }
+
+/* search pill */
+.ay-search { max-width:820px; margin:8px auto 4px !important; background:#FFFFFF; border:1px solid #DCE6D8 !important;
+  border-radius:999px !important; box-shadow:0 8px 30px rgba(31,90,55,.10); padding:6px 8px 6px 20px !important;
+  align-items:center !important; flex-wrap:nowrap !important; }
+.ay-search textarea, .ay-search input { border:none !important; box-shadow:none !important; background:transparent !important;
+  font-size:17px !important; padding:10px 4px !important; }
+.ay-search .block, .ay-search label, .ay-search .wrap { border:none !important; background:transparent !important; box-shadow:none !important; }
+.ay-go { min-width:48px !important; max-width:48px !important; height:48px !important; border-radius:999px !important;
+  font-size:20px !important; padding:0 !important; }
+.ay-chips { justify-content:center !important; gap:8px !important; margin:10px auto 6px !important; flex-wrap:wrap !important; }
+.ay-chip { flex:0 0 auto !important; min-width:0 !important; border-radius:999px !important; background:#FFFFFF !important;
+  border:1px solid #D6E2D3 !important; color:#2B4234 !important; font-size:13.5px !important; font-weight:500 !important;
+  padding:6px 14px !important; box-shadow:none !important; }
+.ay-chip:hover { border-color:#3FA66B !important; background:#F1F8F1 !important; }
+.ay-answer { max-width:900px; margin:18px auto 0 !important; background:#FFFFFF; border:1px solid #E3EADF !important;
+  border-radius:18px !important; padding:6px 22px !important; box-shadow:0 4px 18px rgba(31,90,55,.06); }
+.ay-answer > div, .ay-answer .prose, .ay-answer .md { border:none !important; box-shadow:none !important; background:transparent !important; }
+.ay-answer table { border-collapse:collapse; }
+.ay-answer th, .ay-answer td { border:1px solid #E3EADF !important; }
+.ay-answer th { background:#F4F8F2; }
+.ay-panel { max-width:980px; margin:14px auto 0 !important; }
+.ay-panel h3 { color:#14281D; }
+.ay-foot { text-align:center; font-size:13px; color:#5B6B61; border-top:1px solid #E3EADF; padding-top:16px; margin-top:28px; }
+.ay-foot a { color:#3D5246 !important; }
+"""
