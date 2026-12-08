@@ -10,7 +10,7 @@ from agents.pipeline import AyurSaarthi
 from app.alerts import CSS as ALERT_CSS, emergency_banner
 from app.m2_ui import build_m2_tabs
 from app.m4_ui import build_m4_tabs
-from app.theme import CSS as THEME_CSS, FORCE_LIGHT, HEADER, HERO, JOURNEY, THEME
+from app.theme import CSS as THEME_CSS, FORCE_LIGHT, HEAD, HEADER, HERO, JOURNEY, THEME
 from safety.suraksha import DISCLAIMER
 
 E = AyurSaarthi(use_llm=os.getenv("USE_LLM", "1") == "1")
@@ -94,7 +94,7 @@ with gr.Blocks(title="AyurSaarthi") as demo:
             gr.HTML(HERO)
             with gr.Row(elem_classes="ay-search"):
                 q = gr.Textbox(show_label=False, container=False, scale=1, lines=1, max_lines=3,
-                               placeholder="Ask about a herb or concept (English / हिन्दी / Hinglish)…")
+                               placeholder="Ask about a herb or concept…")
                 go = gr.Button("➜", variant="primary", elem_classes="ay-go", scale=0)
             with gr.Row(elem_classes="ay-chips"):
                 chips = [gr.Button(e, size="sm", elem_classes="ay-chip", scale=0) for e in EXAMPLES]
@@ -127,4 +127,4 @@ with gr.Blocks(title="AyurSaarthi") as demo:
 
 if __name__ == "__main__":
     demo.launch(server_name=os.getenv("HOST", "127.0.0.1"), server_port=int(os.getenv("PORT", "7860")),
-                theme=THEME, css=ALERT_CSS + THEME_CSS, js=FORCE_LIGHT)
+                theme=THEME, css=ALERT_CSS + THEME_CSS, js=FORCE_LIGHT, head=HEAD)

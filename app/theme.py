@@ -13,6 +13,13 @@ THEME = gr.themes.Soft(
     button_primary_background_fill="#1F7A4D",
     button_primary_background_fill_hover="#18663F",
     button_primary_text_color="#FFFFFF",
+    block_title_background_fill="#E7F3E8",
+    block_title_text_color="#1F5E3B",
+    block_label_background_fill="#E7F3E8",
+    block_label_text_color="#1F5E3B",
+    checkbox_label_background_fill_selected="#1F7A4D",
+    checkbox_label_text_color_selected="#FFFFFF",
+    slider_color="#1F7A4D",
 )
 
 # Gradio follows the computer's dark mode; keep the demo light everywhere.
@@ -32,7 +39,7 @@ HEADER = f"""<div class='ay-header'>
 </div>"""
 
 HERO = """<div class='ay-hero'><h1>Where should we start?</h1>
-<p>Ask AyurSaarthi about Ayurvedic herbs, classical verses and concepts. Every answer cites a verse, or says it has none.</p></div>"""
+<p>Ask about Ayurvedic herbs, classical verses and concepts in English, हिन्दी or Hinglish.<br>Every answer cites a verse, or says it has none.</p></div>"""
 
 JOURNEY = """<p class='ay-journey'><b>Patient journey:</b> Department Finder (M1) → Prakriti Intake (M2) →
 Vaidya Dashboard → Prescription Explainer (M3) → Daily Check-in and Treatment Monitor (M4) · Dravya Kosha (M5) any time ·
@@ -84,4 +91,55 @@ footer { opacity: .7; }
 .ay-panel h3 { color:#14281D; }
 .ay-foot { text-align:center; font-size:13px; color:#5B6B61; border-top:1px solid #E3EADF; padding-top:16px; margin-top:28px; }
 .ay-foot a { color:#3D5246 !important; }
+
+/* "more tabs" menu (narrow screens) */
+.ay-tabs .overflow-menu > button::before { content:"More"; font-size:14px; margin-right:6px; }
+.ay-tabs .overflow-menu > button { display:inline-flex !important; align-items:center; border:1px solid #D6E2D3 !important; border-radius:999px !important; background:#FFFFFF !important;
+  padding:6px 12px !important; color:#2B4234 !important; }
+.ay-tabs .overflow-dropdown { right:0 !important; left:auto !important; border-radius:14px !important; border:1px solid #E3EADF !important;
+  box-shadow:0 12px 32px rgba(20,40,29,.12) !important; padding:6px !important; background:#FFFFFF !important; max-width:calc(100vw - 32px); }
+.ay-tabs .overflow-dropdown button { border-radius:10px !important; padding:10px 14px !important; text-align:left !important; }
+
 """
+
+# Phone rules go straight into <head>: Gradio scopes custom CSS inside its container, which would stop
+# these from reaching the outer page padding.
+HEAD = """<style>
+@media (max-width: 640px) {
+  .gradio-container { min-width:0 !important; width:100% !important; max-width:100vw !important; overflow-x:hidden !important; }
+  .gradio-container .main, .gradio-container .main > .wrap, .gradio-container main.contain, .ay-tabs, .ay-tabs .tab-wrapper,
+  .ay-tabs .tab-container, .ay-tabs .tabitem, .ay-search, .ay-chips, .ay-answer, .ay-panel {
+    min-width:0 !important; max-width:100% !important; }
+  .app { padding-left:12px !important; padding-right:12px !important; }
+  .app > .wrap, main.contain { padding-left:0 !important; padding-right:0 !important; margin-left:0 !important; margin-right:0 !important; }
+  .ay-header { padding:8px 0 12px; }
+  .ay-brand { gap:8px; }
+  .ay-brand svg { width:24px; height:24px; }
+  .ay-name { font-size:21px; }
+  .ay-badge { font-size:11px; padding:2px 7px; white-space:nowrap; }
+  .ay-links { display:none; }
+  .ay-tabs button[role=tab] { font-size:13.5px !important; padding:6px 10px !important; }
+  .ay-tabs .tab-wrapper { flex-wrap:nowrap !important; justify-content:space-between !important; align-items:center !important; }
+  .ay-tabs div[role=tablist] { flex-wrap:nowrap !important; justify-content:flex-start !important; }
+  .ay-hero { padding:22px 2px 10px; }
+  .ay-hero h1 { font-size:30px !important; line-height:1.15; }
+  .ay-hero p { font-size:15px; line-height:1.5; }
+  .ay-search { max-width:100%; padding:4px 4px 4px 14px !important; margin:6px 0 2px !important; }
+  .ay-search > div:first-child { min-width:0 !important; }
+  .ay-search textarea, .ay-search input { font-size:16px !important; }
+  .ay-go { min-width:42px !important; max-width:42px !important; height:42px !important; }
+  .ay-chips { gap:6px !important; margin:8px 0 2px !important; }
+  .ay-chip { font-size:12.5px !important; padding:5px 11px !important; }
+  .ay-answer { padding:2px 12px !important; border-radius:14px !important; margin-top:12px !important; }
+  .ay-answer table { display:block; overflow-x:auto; }
+  .ay-panel { margin-top:6px !important; }
+  .ay-tabs .tabitem .row:not(.ay-search):not(.ay-chips) { flex-direction:column !important; }
+  .ay-tabs .tabitem .row:not(.ay-search):not(.ay-chips) { align-items:stretch !important; }
+  .ay-tabs .tabitem .row:not(.ay-search):not(.ay-chips) > * { width:auto !important; min-width:0 !important; max-width:100% !important;
+    flex:0 0 auto !important; box-sizing:border-box !important; }
+  .ay-tabs .tabitem, .ay-tabs .tabitem .column, .ay-tabs .tabitem .block { min-width:0 !important; max-width:100% !important; box-sizing:border-box !important; }
+  .ay-tabs .tab-wrapper { max-width:100% !important; box-sizing:border-box !important; }
+  .ay-journey { font-size:12px; }
+  .ay-foot { font-size:12px; }
+}
+</style>"""
