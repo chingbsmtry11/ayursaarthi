@@ -9,6 +9,7 @@ import uuid
 import gradio as gr
 
 from agents import prakriti, store
+from app.alerts import emergency_banner
 
 PRAKRITI_CHOICES = ["Vata", "Pitta", "Kapha", "Vata-Pitta", "Pitta-Kapha", "Vata-Kapha", "Sama (balanced)"]
 AGE_BANDS = ["Under 18", "18-30", "31-45", "46-60", "Over 60"]
@@ -37,6 +38,7 @@ def build_m2_tabs(route_fn=None):
             sex = gr.Dropdown(["Female", "Male", "Other / prefer not to say"], value=None, label="Sex")
         complaint = gr.Textbox(label="What brings you in now? (current problem)",
                                placeholder="Acidity and burning after meals for 2 months")
+        alert = gr.Markdown()
         dept = gr.Textbox(label="Department (filled from the Department Finder)", interactive=False)
         radios = []
         domain = None
@@ -50,14 +52,14 @@ def build_m2_tabs(route_fn=None):
 
         def prefill(text):
             if not route_fn or not (text or "").strip():
-                return ""
+                return "", ""
             r = route_fn(text)
             if r.get("status") == "emergency":
-                return "⚠️ " + r["answer"]
+                return emergency_banner(r["answer"]), "Emergency: please get help first"
             s = r.get("suggestions") or []
-            return s[0]["department"] if s else ""
+            return "", (s[0]["department"] if s else "")
 
-        complaint.blur(prefill, complaint, dept)  # once when the box loses focus, not on every keystroke
+        complaint.blur(prefill, complaint, [alert, dept])  # once when the box loses focus, not on every keystroke
 
         def on_submit(n, a, sx, comp, dp, *ans):
             answers = {q["qid"]: v for q, v in zip(questions, ans) if v}

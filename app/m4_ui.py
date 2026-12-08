@@ -6,6 +6,7 @@ import pandas as pd
 
 from agents import anuvartana as av
 from agents import store
+from app.alerts import emergency_banner
 from app.m2_ui import _pin_ok
 
 
@@ -54,9 +55,14 @@ def build_m4_tabs(explain_fn=None):
             except ValueError:
                 return "Please write the date as YYYY-MM-DD."
             res = av.submit_checkin(r, d.strip(), s, a, di, sl, n)
-            return res["message"] + f"\n\n<small>Entry {res['checkin_id']}</small>"
+            rf = next((x for x in res["alerts"] if x["kind"] == "red_flag"), None)
+            msg = res["message"]
+            if rf:  # the big red banner goes first; drop the small 🚨 line it replaces
+                msg = emergency_banner(rf["patient_message"]) + msg.split("\n\n", 1)[-1]
+            return msg + f"\n\n<small>Entry {res['checkin_id']}</small>"
 
-        gr.Button("Save today's check-in", variant="primary").click(on_submit, [ref, day, score, adh, diet, sleep, note], out)
+        gr.Button("Save today's check-in", variant="primary").click(on_submit, [ref, day, score, adh, diet, sleep, note], out,
+                                                                     scroll_to_output=True)
 
         def my_plan(r):
             p = store.get_patient((r or "").strip().upper())

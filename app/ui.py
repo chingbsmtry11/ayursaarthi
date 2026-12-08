@@ -8,6 +8,7 @@ import os
 import gradio as gr
 
 from agents.pipeline import AyurSaarthi
+from app.alerts import CSS, emergency_banner
 from app.m2_ui import build_m2_tabs
 from app.m4_ui import build_m4_tabs
 from safety.suraksha import DISCLAIMER
@@ -15,6 +16,13 @@ from safety.suraksha import DISCLAIMER
 E = AyurSaarthi(use_llm=os.getenv("USE_LLM", "1") == "1")
 STATUS = {"answered": "", "emergency": "🚨 **Emergency**", "refused": "⚠️ **Outside my scope**",
           "no_source": "📚 **No verified source**", "no_match": "ℹ️"}
+
+
+def head(r):
+    """Status line: emergencies become the big red banner; everything else keeps its small icon."""
+    if r["status"] == "emergency":
+        return emergency_banner(r["answer"])
+    return f"{STATUS.get(r['status'], '')} {r['answer']}"
 
 
 def fmt_citations(cites):
@@ -48,7 +56,7 @@ def fmt_profile(profiles):
 def ui_ask(q):
     r = E.ask(q)
     md = fmt_warnings(r.get("warnings")).lstrip() + ("\n\n" if r.get("warnings") else "")
-    md += f"{STATUS.get(r['status'], '')} {r['answer']}"
+    md += head(r)
     md += fmt_profile(r.get("dravya_profiles")) + fmt_citations(r.get("citations"))
     return md + f"\n\n<small>⏱ {r.get('latency_s')} s · {DISCLAIMER}</small>"
 
@@ -56,7 +64,7 @@ def ui_ask(q):
 def ui_explain(text):
     r = E.explain_prescription(text)
     md = fmt_warnings(r.get("warnings")).lstrip() + ("\n\n" if r.get("warnings") else "")
-    md += f"{STATUS.get(r['status'], '')} {r['answer']}"
+    md += head(r)
     for t in r.get("terms", []):
         md += f"\n- **{t['term']}**: {t['meaning']}"
     md += fmt_profile(r.get("herbs")) + fmt_citations(r.get("citations"))
@@ -65,7 +73,7 @@ def ui_explain(text):
 
 def ui_route(text):
     r = E.route(text)
-    md = f"{STATUS.get(r['status'], '')} {r['answer']}"
+    md = head(r)
     for s in r.get("suggestions", [])[1:]:
         md += f"\n\nAlso consider: **{s['department']}**: {s['reason']}"
     return md + f"\n\n<small>The department is chosen from an expert-reviewed map, not by AI. {DISCLAIMER}</small>"
@@ -102,4 +110,4 @@ with gr.Blocks(title="AyurSaarthi") as demo:
 
 if __name__ == "__main__":
     demo.launch(server_name=os.getenv("HOST", "127.0.0.1"), server_port=int(os.getenv("PORT", "7860")),
-                theme=gr.themes.Soft())
+                theme=gr.themes.Soft(), css=CSS)
