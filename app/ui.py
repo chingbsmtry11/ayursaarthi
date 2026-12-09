@@ -1,4 +1,4 @@
-"""AyurSaarthi web app (Gradio): seven tabs covering the five modules. Every answer shows its classical citation, warnings and the disclaimer.
+"""AyurSaarthi web app (Gradio): a patient view (five screens) and a PIN-protected Vaidya view (two screens). Every answer shows its classical citation, warnings and the disclaimer.
 
 Run: python -m app.ui      (serves on 127.0.0.1:7860; put Caddy in front for HTTPS)
 """
@@ -8,8 +8,8 @@ import gradio as gr
 
 from agents.pipeline import AyurSaarthi
 from app.alerts import CSS as ALERT_CSS, emergency_banner
-from app.m2_ui import build_m2_tabs
-from app.m4_ui import build_m4_tabs
+from app.m2_ui import _pin_ok, build_dashboard, build_intake
+from app.m4_ui import _remembered, build_checkin, build_monitor
 from app.theme import CSS as THEME_CSS, FORCE_LIGHT, HEAD, HEADER, HERO, JOURNEY, THEME
 from safety.suraksha import DISCLAIMER
 
@@ -87,43 +87,101 @@ def show(fn):
 EXAMPLES = ["What is the virya of Amalaki?", "गिलोय के गुण क्या हैं", "Which herbs pacify Pitta?",
             "What are the qualities of Vata?", "I am pregnant, can I take Haritaki?"]
 
+PATIENT = ["Dravya Kosha", "Prescription Explainer", "Department Finder", "Prakriti Intake", "Daily Check-in"]
+VAIDYA = ["Vaidya Dashboard", "Treatment Monitor"]
+MODES = ["For patients", "For Vaidya"]
+
 with gr.Blocks(title="AyurSaarthi") as demo:
+    ref_store = gr.BrowserState("", storage_key="ayursaarthi_ref")  # the patient's reference, on this device
+    pin_state = gr.State("")  # the Vaidya PIN, entered once per visit to the page
     gr.HTML(HEADER)
-    with gr.Tabs(elem_classes="ay-tabs"):
-        with gr.Tab("Dravya Kosha"):
-            gr.HTML(HERO)
-            with gr.Row(elem_classes="ay-search"):
-                q = gr.Textbox(show_label=False, container=False, scale=1, lines=1, max_lines=3,
-                               placeholder="Ask about a herb or concept…")
-                go = gr.Button("➜", variant="primary", elem_classes="ay-go", scale=0)
-            with gr.Row(elem_classes="ay-chips"):
-                chips = [gr.Button(e, size="sm", elem_classes="ay-chip", scale=0) for e in EXAMPLES]
-            out = gr.Markdown(elem_classes="ay-answer", visible=False)
-            gr.HTML(JOURNEY)
-            q.submit(show(ui_ask), q, out)
-            go.click(show(ui_ask), q, out)
-            for b, e in zip(chips, EXAMPLES):
-                b.click(lambda e=e: (e, gr.update(value=ui_ask(e), visible=True)), None, [q, out])
-        with gr.Tab("Prescription Explainer"):
-            with gr.Column(elem_classes="ay-panel"):
-                gr.Markdown("### Understand your prescription\nPaste what your Vaidya wrote. AyurSaarthi explains "
-                            "the terms and herbs with their classical sources; it never changes a dose.")
-                p = gr.Textbox(lines=4, label="Your Vaidya's prescription",
-                               placeholder="Ashwagandha churna with warm water at bedtime; Triphala after food")
-                pbtn = gr.Button("Explain", variant="primary")
-                pout = gr.Markdown(elem_classes="ay-answer", visible=False)
-                pbtn.click(show(ui_explain), p, pout)
-        with gr.Tab("Department Finder"):
-            with gr.Column(elem_classes="ay-panel"):
-                gr.Markdown("### Which department should you visit?\nDescribe the problem in your own words.")
-                c = gr.Textbox(label="Your problem", placeholder="Knee pain and stiffness for 3 months")
-                cout = gr.Markdown(elem_classes="ay-answer", visible=False)
-                gr.Button("Find department", variant="primary").click(show(ui_route), c, cout)
-        build_m2_tabs(E.route)
-        build_m4_tabs(ui_explain)
+    mode = gr.Radio(MODES, value=MODES[0], show_label=False, container=False, elem_classes="ay-mode")
+    pnav = gr.Radio(PATIENT, value=PATIENT[0], show_label=False, container=False, elem_classes="ay-nav")
+    vnav = gr.Radio(VAIDYA, value=VAIDYA[0], show_label=False, container=False, elem_classes="ay-nav", visible=False)
+    sec = {}
+
+    with gr.Column(visible=True, elem_classes="ay-page") as sec["Dravya Kosha"]:
+        gr.HTML(HERO)
+        with gr.Row(elem_classes="ay-search"):
+            q = gr.Textbox(show_label=False, container=False, scale=1, lines=1, max_lines=3,
+                           placeholder="Ask about a herb or concept…")
+            go = gr.Button("➜", variant="primary", elem_classes="ay-go", scale=0)
+        with gr.Row(elem_classes="ay-chips"):
+            chips = [gr.Button(e, size="sm", elem_classes="ay-chip", scale=0) for e in EXAMPLES]
+        out = gr.Markdown(elem_classes="ay-answer", visible=False)
+        gr.HTML(JOURNEY)
+        q.submit(show(ui_ask), q, out)
+        go.click(show(ui_ask), q, out)
+        for b, e in zip(chips, EXAMPLES):
+            b.click(lambda e=e: (e, gr.update(value=ui_ask(e), visible=True)), None, [q, out])
+
+    with gr.Column(visible=False, elem_classes="ay-page") as sec["Prescription Explainer"]:
+        gr.HTML("<div class='ay-sec'><h2>Understand your prescription</h2><p>Paste what your Vaidya wrote. "
+                "AyurSaarthi explains the terms and herbs with their classical sources; it never changes a dose.</p></div>")
+        with gr.Column(elem_classes="ay-card"):
+            p = gr.Textbox(lines=4, label="Your Vaidya's prescription",
+                           placeholder="Ashwagandha churna with warm water at bedtime; Triphala after food")
+        pbtn = gr.Button("Explain", variant="primary", elem_classes="ay-big")
+        pout = gr.Markdown(elem_classes="ay-answer", visible=False)
+        pbtn.click(show(ui_explain), p, pout)
+
+    with gr.Column(visible=False, elem_classes="ay-page") as sec["Department Finder"]:
+        gr.HTML("<div class='ay-sec'><h2>Which department should you visit?</h2>"
+                "<p>Describe the problem in your own words.</p></div>")
+        with gr.Column(elem_classes="ay-card"):
+            c = gr.Textbox(label="Your problem", placeholder="Knee pain and stiffness for 3 months")
+        cbtn = gr.Button("Find department", variant="primary", elem_classes="ay-big")
+        cout = gr.Markdown(elem_classes="ay-answer", visible=False)
+        cbtn.click(show(ui_route), c, cout)
+
+    with gr.Column(visible=False, elem_classes="ay-page") as sec["Prakriti Intake"]:
+        build_intake(E.route, ref_store)
+
+    with gr.Column(visible=False, elem_classes="ay-page") as sec["Daily Check-in"]:
+        ref_box, remembered = build_checkin(ui_explain, ref_store)
+
+    with gr.Column(visible=False, elem_classes="ay-page ay-gate") as gate:
+        gr.HTML("<div class='ay-sec'><h2>Vaidya sign-in</h2><p>Enter the Vaidya PIN once. "
+                "It stays unlocked until you close or reload this page.</p></div>")
+        with gr.Column(elem_classes="ay-card"):
+            pin_box = gr.Textbox(label="Vaidya PIN", type="password", placeholder="••••")
+        unlock = gr.Button("Unlock", variant="primary", elem_classes="ay-big")
+        gate_msg = gr.HTML()
+
+    with gr.Column(visible=False, elem_classes="ay-page") as sec["Vaidya Dashboard"]:
+        dash_refresh, dash_outs = build_dashboard(pin_state)
+
+    with gr.Column(visible=False, elem_classes="ay-page") as sec["Treatment Monitor"]:
+        mon_refresh, mon_outs = build_monitor(pin_state)
+
     gr.HTML(f"<div class='ay-foot'>{DISCLAIMER}<br>AyurParam © BharatGen, CC-BY-4.0 · Code Apache-2.0 · "
             "<a href='https://github.com/chingbsmtry11/ayursaarthi' target='_blank'>Source code</a> · "
             "<a href='/api/docs' target='_blank'>API</a></div>")
+
+    names = PATIENT + VAIDYA
+
+    def render(m, ps, vs, pin):
+        vaidya = m == MODES[1]
+        unlocked = bool(pin)
+        shown = (vs if unlocked else None) if vaidya else ps
+        return ([gr.update(visible=not vaidya), gr.update(visible=vaidya and unlocked),
+                 gr.update(visible=vaidya and not unlocked)] + [gr.update(visible=n == shown) for n in names])
+
+    layout = [pnav, vnav, gate] + [sec[n] for n in names]
+    for trigger in (mode.change, pnav.change, vnav.change):
+        trigger(render, [mode, pnav, vnav, pin_state], layout)
+
+    def do_unlock(pin, vs):
+        if not _pin_ok(pin):
+            return ["", "<div class='ay-note'>Wrong PIN.</div>"] + [gr.update()] * (len(layout) + 5)
+        pin = pin.strip() or "open"  # no VAIDYA_PIN set on this server: any entry opens the demo
+        return [pin, ""] + render(MODES[1], PATIENT[0], vs, pin) + [*dash_refresh(pin), *mon_refresh(pin)]
+
+    unlock_out = [pin_state, gate_msg] + layout + dash_outs + mon_outs
+    unlock.click(do_unlock, [pin_box, vnav], unlock_out)
+    pin_box.submit(do_unlock, [pin_box, vnav], unlock_out)
+
+    demo.load(lambda r: (r or "", _remembered(r)), ref_store, [ref_box, remembered])
 
 if __name__ == "__main__":
     demo.launch(server_name=os.getenv("HOST", "127.0.0.1"), server_port=int(os.getenv("PORT", "7860")),
