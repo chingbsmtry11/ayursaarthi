@@ -11,3 +11,7 @@ sentence-transformers>=3.0
 fastapi>=0.110
 uvicorn[standard]>=0.29
 gradio>=4.40
+# Prescription upload (M3): also needs  apt install tesseract-ocr tesseract-ocr-hin
+pytesseract>=0.3.10
+pymupdf>=1.24
+pillow>=10.0

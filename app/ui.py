@@ -10,6 +10,7 @@ from agents.pipeline import AyurSaarthi
 from app.alerts import CSS as ALERT_CSS, emergency_banner
 from app.m2_ui import _pin_ok, build_dashboard, build_intake
 from app.m4_ui import _remembered, build_checkin, build_monitor
+from app.ocr import read_prescription
 from app.theme import CSS as THEME_CSS, FORCE_LIGHT, HEAD, HEADER, HERO, JOURNEY, THEME
 from safety.suraksha import DISCLAIMER
 
@@ -91,7 +92,7 @@ PATIENT = ["Dravya Kosha", "Prescription Explainer", "Department Finder", "Prakr
 VAIDYA = ["Vaidya Dashboard", "Treatment Monitor"]
 MODES = ["For patients", "For Vaidya"]
 
-with gr.Blocks(title="AyurSaarthi") as demo:
+with gr.Blocks(title="AyurSaarthi", delete_cache=(3600, 3600)) as demo:  # uploads older than 1 h are deleted
     ref_store = gr.BrowserState("", storage_key="ayursaarthi_ref")  # the patient's reference, on this device
     pin_state = gr.State("")  # the Vaidya PIN, entered once per visit to the page
     gr.HTML(HEADER)
@@ -116,12 +117,27 @@ with gr.Blocks(title="AyurSaarthi") as demo:
             b.click(lambda e=e: (e, gr.update(value=ui_ask(e), visible=True)), None, [q, out])
 
     with gr.Column(visible=False, elem_classes="ay-page") as sec["Prescription Explainer"]:
-        gr.HTML("<div class='ay-sec'><h2>Understand your prescription</h2><p>Paste what your Vaidya wrote. "
-                "AyurSaarthi explains the terms and herbs with their classical sources; it never changes a dose.</p></div>")
+        gr.HTML("<div class='ay-sec'><h2>Understand your prescription</h2><p>Upload a photo or PDF, or type "
+                "what your Vaidya wrote. AyurSaarthi explains the terms and herbs with their classical sources; "
+                "it never changes a dose.</p></div>")
         with gr.Column(elem_classes="ay-card"):
+            gr.Markdown("**Photo or PDF of your prescription** (optional)")
+            pfile = gr.File(show_label=False, file_count="single",
+                            file_types=[".jpg", ".jpeg", ".png", ".webp", ".pdf"], type="filepath")
+            pread = gr.Button("Read from photo / PDF", elem_classes="ay-big")
+            pmsg = gr.Markdown(visible=False)
             p = gr.Textbox(lines=4, label="Your Vaidya's prescription",
                            placeholder="Ashwagandha churna with warm water at bedtime; Triphala after food")
+            gr.HTML("<small>Your file is read once and deleted straight away; it is not stored. "
+                    "This demo is for testing: please do not upload real patient documents.</small>")
         pbtn = gr.Button("Explain", variant="primary", elem_classes="ay-big")
+
+        def do_read(path):
+            text, msg = read_prescription(path)
+            return (gr.update(value=text) if text else gr.update(),
+                    gr.update(value=msg, visible=True), None)
+
+        pread.click(do_read, pfile, [p, pmsg, pfile])
         pout = gr.Markdown(elem_classes="ay-answer", visible=False)
         pbtn.click(show(ui_explain), p, pout)
 
@@ -185,4 +201,4 @@ with gr.Blocks(title="AyurSaarthi") as demo:
 
 if __name__ == "__main__":
     demo.launch(server_name=os.getenv("HOST", "127.0.0.1"), server_port=int(os.getenv("PORT", "7860")),
-                theme=THEME, css=ALERT_CSS + THEME_CSS, js=FORCE_LIGHT, head=HEAD)
+                theme=THEME, css=ALERT_CSS + THEME_CSS, js=FORCE_LIGHT, head=HEAD, max_file_size="10mb")
