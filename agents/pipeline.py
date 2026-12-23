@@ -36,8 +36,11 @@ class AyurSaarthi:
         self.graph = DravyaGraph()
         self.retriever = HybridRetriever(graph=self.graph)
         self.redflags = S.RedFlags()
-        self.departments = list(csv.DictReader(open(ROOT / "data" / "departments.csv", encoding="utf-8")))
-        self.glossary = list(csv.DictReader(open(ROOT / "data" / "glossary.csv", encoding="utf-8")))
+        # Only rows a qualified expert has approved are ever used; "draft" rows wait for review.
+        self.departments = [r for r in csv.DictReader(open(ROOT / "data" / "departments.csv", encoding="utf-8"))
+                            if r.get("review_status") == "approved"]
+        self.glossary = [r for r in csv.DictReader(open(ROOT / "data" / "glossary.csv", encoding="utf-8"))
+                         if r.get("review_status") == "approved"]
         self.chunk_by_id = {c["id"]: c for c in self.retriever.chunks}
         self.use_llm = use_llm
 

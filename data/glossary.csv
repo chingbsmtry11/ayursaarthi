@@ -28,3 +28,12 @@ Kapha,कफ,shleshma;cough phlegm,The dosha of structure - heavy - cold - stabl
 Tridosha,त्रिदोष,three doshas,Vata - Pitta and Kapha - the three bodily doshas.,dosha,CS.Su.1.57,approved
 Shamana,शमन,palliative,Pacifying treatment with medicines and diet - without purification.,treatment,,approved
 Shodhana,शोधन,purification;panchakarma,Purification therapy (Panchakarma) - only under supervision.,treatment,,approved
+OD (once a day),दिन में एक बार,od;o.d.;once daily;once a day;din mein ek baar,"Take the medicine once a day, at the time your Vaidya told you.",abbreviation,,draft
+BD (twice a day),दिन में दो बार,bd;b.d.;bid;b.i.d.;twice daily;twice a day;din mein do baar,"Take the medicine twice a day, usually morning and evening.",abbreviation,,draft
+TDS (three times a day),दिन में तीन बार,tds;t.d.s.;tid;t.i.d.;thrice daily;three times a day;din mein teen baar,"Take the medicine three times a day, usually morning, afternoon and evening.",abbreviation,,draft
+AC (before food),भोजन से पहले,ac;a.c.,Take the medicine before a meal (Latin ante cibum).,abbreviation,,draft
+PC (after food),भोजन के बाद,pc;p.c.,Take the medicine after a meal (Latin post cibum).,abbreviation,,draft
+HS (at bedtime),सोते समय,hs;h.s.,Take the medicine at bedtime (Latin hora somni).,abbreviation,,draft
+Triphala churna,त्रिफला चूर्ण,triphala;trifala;triphla;त्रिफला,"A classical powder of three fruits in equal parts: Haritaki, Bibhitaki and Amalaki. Traditionally used to support regular bowel movement and as a rasayana.",formulation,,draft
+Avipattikar churna,अविपत्तिकर चूर्ण,avipattikar;avipattikara;avipattikar churan;avipathikar,"A classical powder formulation whose main ingredient is Trivrit, with Trikatu, Triphala, Musta, Vidanga, Ela, Patra, Lavanga and sugar. Traditionally used for acidity (Amlapitta) and constipation.",formulation,,draft
+Shankha vati,शंख वटी,shankh vati;shankha bati;shankhvati;shankha vatika,A classical tablet formulation containing Shankha bhasma (processed conch shell) with other herbs and minerals. Traditionally used for indigestion and abdominal discomfort. Take only as your Vaidya prescribed.,formulation,,draft
