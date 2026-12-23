@@ -10,7 +10,7 @@ from agents.pipeline import AyurSaarthi
 from app.alerts import CSS as ALERT_CSS, emergency_banner
 from app.m2_ui import _pin_ok, build_dashboard, build_intake
 from app.m4_ui import _remembered, build_checkin, build_monitor
-from app.ocr import read_prescription
+from app.ocr import read_prescription, sarvam_enabled
 from app.theme import CSS as THEME_CSS, FORCE_LIGHT, HEAD, HEADER, HERO, JOURNEY, THEME
 from safety.suraksha import DISCLAIMER
 
@@ -124,6 +124,9 @@ with gr.Blocks(title="AyurSaarthi", delete_cache=(3600, 3600)) as demo:  # uploa
             gr.Markdown("**Photo or PDF of your prescription** (optional)")
             pfile = gr.File(show_label=False, file_count="single",
                             file_types=[".jpg", ".jpeg", ".png", ".webp", ".pdf"], type="filepath")
+            pcloud = gr.Checkbox(value=False, visible=sarvam_enabled(),
+                                 label="If my prescription is handwritten, I agree to send this file to Sarvam AI "
+                                       "(an Indian AI company) to read it. It is not stored by AyurSaarthi.")
             pread = gr.Button("Read from photo / PDF", elem_classes="ay-big")
             pmsg = gr.Markdown(visible=False)
             p = gr.Textbox(lines=4, label="Your Vaidya's prescription",
@@ -132,12 +135,14 @@ with gr.Blocks(title="AyurSaarthi", delete_cache=(3600, 3600)) as demo:  # uploa
                     "This demo is for testing: please do not upload real patient documents.</small>")
         pbtn = gr.Button("Explain", variant="primary", elem_classes="ay-big")
 
-        def do_read(path):
-            text, msg = read_prescription(path)
+        def do_read(path, cloud):
+            text, msg = read_prescription(path, allow_cloud=bool(cloud))
             return (gr.update(value=text) if text else gr.update(),
                     gr.update(value=msg, visible=True), None)
 
-        pread.click(do_read, pfile, [p, pmsg, pfile])
+        pread.click(lambda: gr.update(value="Reading your file… this can take up to a minute.", visible=True),
+                    None, pmsg, queue=False).then(
+            do_read, [pfile, pcloud], [p, pmsg, pfile], concurrency_limit=4)
         pout = gr.Markdown(elem_classes="ay-answer", visible=False)
         pbtn.click(show(ui_explain), p, pout)
 
